@@ -27,7 +27,7 @@ def try_get(
         response = requests.get(
             url=url, params=params, headers=headers, timeout=timeout
         )
-        response.raise_for_status()
+        response.raise_for_status()  # raises HTTPError for 4xx or 5xx
         return response
     except requests.exceptions.RequestException as e:
         print(f"HTTP error when trying to connect to {url}.\nError:\n{e}")
