@@ -14,26 +14,28 @@ Requests are paginated at `limit=100`, advancing `offset` until `data.meta.more`
 
 1. Clone this repository:
 
-   ```bash
+   ```powershell
    git clone https://github.com/dsire0/python-intro-final-project.git
    cd python-intro-final-project
    ```
 
-2. Create and activate a virtual environment:
+2. Create a virtual environment and install dependencies:
 
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate      # macOS/Linux
-   # .venv\Scripts\activate       # Windows
+   With `uv` (uses `pyproject.toml` and `uv.lock`):
+
+   ```powershell
+   uv sync
    ```
 
-3. Install dependencies:
+   Or with standard `venv` and `pip`: # pip alone is dangerous / destroys dependency trees / wipes wheels. always --dry-run when possible. Dependency chains can be brutal.
 
-   ```bash
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1    # PowerShell (macOS/Linux: source .venv/bin/activate)
    pip install -r requirements.txt
    ```
 
-4. Set your API key as an environment variable (never commit it):
+3. Set your API key as an environment variable (never commit it):
 
    ```powershell
    # PowerShell
@@ -47,11 +49,13 @@ Requests are paginated at `limit=100`, advancing `offset` until `data.meta.more`
 
 ## Usage
 
-```bash
+```powershell
+uv run python main.py
+# or, with .venv activated:
 python main.py
 ```
 
-The script fetches all countries once at startup (3 requests on the free plan) and serves every lookup from memory through a menu loop.
+The script fetches all countries over three requests at startup and serves every lookup from memory through a menu loop.
 
 ## CLI interactions
 
