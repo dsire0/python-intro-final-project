@@ -166,12 +166,7 @@ def top_ten(
     top: list[CountrySummary] = sorted(countries, key=lambda c: c[key], reverse=True)[
         :10
     ]
-
-    """ top: list[CountrySummary] = sorted(countries, key=lambda 
-    for c in countries
-        top c[population],
-    reverse=True)[:10] """
-    # Have to think backwards.
+    # Have to think backwards or maybe sideways?
     if plot:
         return (top, key)  # pyright: ignore[reportReturnType]
     else:
