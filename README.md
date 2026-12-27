@@ -27,7 +27,9 @@ Requests are paginated at `limit=100`, advancing `offset` until `data.meta.more`
    uv sync
    ```
 
-   Or with standard `venv` and `pip`: # pip alone is dangerous / destroys dependency trees / wipes wheels. always --dry-run when possible. Dependency chains can be brutal.
+   Or with standard `venv` and `pip`: 
+   
+   pip alone is dangerous / destroys dependency trees / wipes wheels. always --dry-run when possible. Dependency chains can be brutal.
 
    ```powershell
    python -m venv .venv
