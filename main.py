@@ -53,7 +53,7 @@ def main():
             elif choice == 5:
                 print("Goodbye!")
                 break
-    except KeyboardInterrupt:
+    except KeyboardInterrupt:  # catches ctrl+c
         print("\nGoodbye!")
 
 
