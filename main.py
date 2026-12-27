@@ -34,8 +34,8 @@ def main():
     )  # try_get countries return list of dicts
     countries: list[CountrySummary] = parse_countries(raw_countries=raw)  # Process
     print(f"Loaded {len(countries)} countries.")
-    if countries:
-        print(countries[0])
+    # if countries:
+    #     print(countries[0])
     try:
         while True:
             choice: int = menu()
