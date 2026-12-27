@@ -96,9 +96,9 @@ def parse_countries(raw_countries: list[dict[str, Any]]) -> list[CountrySummary]
             CountrySummary(
                 name=(raw.get("names") or {}).get("common", "Unknown"),
                 capital=capitals[0].get("name", "N/A") if capitals else "N/A",
-                region=raw.get("region", "Unknown"),
-                population=raw.get("population", 0),
-                area_k2=(raw.get("area") or {}).get("kilometers", 0),
+                region=raw.get("region") or "Unknown",
+                population=raw.get("population") or 0,
+                area_k2=(raw.get("area") or {}).get("kilometers") or 0,
             )
         )
 
