@@ -80,7 +80,7 @@ def fetch_countries(
         # read ["data"]["meta"]["more"], and add 100 to offset
         response = try_get(url=url, params=params, headers=headers)
         if response is None:
-            sys.exit(1)  # raises HTTPError for 4xx or 5xx
+            sys.exit(1)
         data = response.json()
         raw_countries.extend(data["data"]["objects"])  # countries is a list of dicts
         more = data["data"]["meta"]["more"]
@@ -205,7 +205,6 @@ def plot_top_ten(
 
 
 # endregion part-2
-# endregion assignment
 
 if __name__ == "__main__":
     main()
