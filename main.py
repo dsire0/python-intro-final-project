@@ -38,15 +38,17 @@ def main():
         print(countries[0])
     try:
         while True:
-            choice = menu()
+            choice: int = menu()
             if choice == 1:
-                search_by_name(countries)
+                search_by_name(countries=countries)
             elif choice == 2:
-                filter_by_region(countries)
+                filter_by_region(countries=countries)
             elif choice == 3:
-                _ = top_ten(countries)
+                _ = top_ten(countries=countries)
             elif choice == 4:
-                result = top_ten(countries=countries, plot=True)
+                result: (
+                    tuple[list[CountrySummary], Literal["population", "area_k2"]] | None
+                ) = top_ten(countries=countries, plot=True)
                 if result is not None:
                     top, key = result
                     saved = plot_top_ten(top=top, key=key)  # pyright: ignore[reportArgumentType]
@@ -154,7 +156,7 @@ def filter_by_region(countries: list[CountrySummary]) -> None:
 
 def top_ten(
     countries: list[CountrySummary], plot: bool = False
-) -> list[CountrySummary] | None:
+) -> tuple[list[CountrySummary], Literal["population", "area_k2"]] | None:
     choice: str = input("Sort by (population / area): ").strip().lower()
     if choice == "population":
         key = "population"
@@ -179,7 +181,9 @@ def top_ten(
 
 
 # region part-2
-def plot_top_ten(top: list[CountrySummary], key: str) -> Path:
+def plot_top_ten(
+    top: list[CountrySummary], key: Literal["population", "area_k2"]
+) -> Path:
     output_path = Path(__file__).parent / f"top_10_{key}.png"
     label = "Population" if key == "population" else "Area (km²)"
 
