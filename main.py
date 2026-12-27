@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Any, TypedDict
 
 import matplotlib.pyplot as plt
+
 from helpers import api_rc, is_valid_int, try_get
 
 BASE_URL = "https://api.restcountries.com/countries/v5"
