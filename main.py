@@ -51,7 +51,7 @@ def main():
                 ) = top_ten(countries=countries, plot=True)
                 if result is not None:
                     top, key = result
-                    saved = plot_top_ten(top=top, key=key)  # pyright: ignore[reportArgumentType]
+                    saved = plot_top_ten(top=top, key=key)
                     print(f"Chart saved to {saved}")
             elif choice == 5:
                 print("Goodbye!")
@@ -171,7 +171,7 @@ def top_ten(
     ]
     # Have to think backwards or maybe sideways?
     if plot:
-        return (top, key)  # pyright: ignore[reportReturnType]
+        return (top, key)
     else:
         for index, value in enumerate(top, start=1):
             print(f"{index}. {format_country(c=value)}")
