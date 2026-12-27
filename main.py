@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any, Literal, TypedDict
 
 import matplotlib.pyplot as plt
 
