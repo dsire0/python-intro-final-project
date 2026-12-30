@@ -1,0 +1,27 @@
+[project]
+name = "python-intro-final-project"
+version = "0.1.0"
+description = "Interactive Country Explorer CLI powered by the REST Countries v5 API"
+readme = "README.md"
+authors = [
+    { name = "thegingeroriginator", email = "79474136+dsire0@users.noreply.github.com" },
+]
+requires-python = ">=3.14"
+dependencies = ["matplotlib>=3.11.0", "requests>=2.34.2"]
+
+[tool.ruff.format]
+docstring-code-format = true
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.basedpyright]
+reportOptionalMemberAccess = "warning"
+reportAny = "none"
+reportExplicitAny = "none"
+reportUnknownMemberType = "none"
+reportUnknownArgumentType = "none"
+reportMissingTypeArgument = "none"
+reportUnknownVariableType = "none"
+reportUnknownParameterType = "none"
