@@ -80,3 +80,7 @@ Both charts rank the top 10 countries from the live REST Countries v5 dataset, o
 Both metrics skew hard at the top. India and China sit near 1.4 billion people, roughly four times the United States in third place (~340 million). On the area chart, Russia (~17 million km²) and Antarctica (~14 million km²) sit well ahead of Canada in third (~10 million km²). Only 5 countries appear on both top-10 lists (India, China, United States, Brazil, and Russia). Antarctica is #2 in land area despite having almost no permanent population.
 
 I used horizontal bar charts (`plt.barh`) instead of vertical bars so country names like "United States" and "Kazakhstan" sit flat on the y-axis without rotating or clipping. Inverting the y-axis puts #1 at the top so the ranking reads top to bottom.
+
+## Video Demo
+
+[Country Explorer CLI — Video Demo](https://drive.google.com/file/d/1ODTTpD0BQSW24JOiOoWDQrB5y8eqaEJn/view?usp=sharing)
